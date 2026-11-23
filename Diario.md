@@ -46,3 +46,67 @@ CFL (Sattler et al., clustered FL, não está no survey, mas é a referência cl
 - Cálculo do $\lambda$ em cada cluster: $\lambda_k = \frac{n_k}{n_k + n_0}, n_k = \sum_{c \in S_k} n_c$
 - lambda no cluster k confia mais nos seus dados quando eles são muitos ($\lambda$ próximo de 1) e confia nos dados dos outros quando tem poucos dados ($\lambda$ próximo de 0)
 - $n_o$ é o cluster que confia 50% em si e 50% nos outros. precisa pesquisar mais para ter um método de achar esse cara
+
+# 23/11/2026
+
+## botando a mão na massa pós provas e trabalhos e muitas coisas na poli
+
+**vou ter que herdar do fedavg para evitar métodos e configurações repetidas FedAvg**
+
+└── Personal
+
+├── configurações adicionais
+
+├── estado da personalização
+
+└── aggregate_train personalizado
+
+**um mapa do que cada método vai ter que fazer na minha estratédia**
+configure_train
+
+└── escolhe o cluster do cliente
+
+└── envia o ArrayRecord daquele cluster
+
+└── envia o cluster-id na configuração
+
+**cliente (ClientApp.train: lê o modelo recebido e normalmente devolve métricas contendo o cluster.)**
+
+└── treina usando o modelo recebido
+
+└── retorna pesos locais + cluster-id
+
+**aggregate_train**
+
+└── separa respostas por cluster
+
+└── agrega os pesos de cada cluster
+
+└── atualiza o modelo correspondente
+
+**o flwr funciona com mensagens entre servidor e clientes:**
+
+Servidor decide a rodada
+
+↓
+
+Cria uma mensagem para cada cliente
+
+↓
+
+Cliente recebe modelo global + configurações
+
+↓
+
+Cliente treina e cria uma resposta
+
+↓
+
+Servidor recebe várias respostas
+
+↓
+
+Servidor agrega os pesos
+
+configure_train vai precisar mexer em self.cluster_arrays = {}
+e self.client_cluster = {} pois eles so são povoados a partir da T_0+1 rodada
