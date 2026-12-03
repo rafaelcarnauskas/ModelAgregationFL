@@ -110,3 +110,7 @@ Servidor agrega os pesos
 
 configure_train vai precisar mexer em self.cluster_arrays = {}
 e self.client_cluster = {} pois eles so são povoados a partir da T_0+1 rodada
+
+# 24/11/2026
+
+lembrei que não to alterando a taxa de aprendizado, o que pode ser um problema no futuro pois cada cluster deve ter uma topologia diferente e usar uma taxa global pode prejudicar cada um
